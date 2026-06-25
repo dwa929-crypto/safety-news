@@ -1,4 +1,4 @@
-name: 매일 뉴스레터 자동 생성
+name: Daily Newsletter Update
 
 on:
   schedule:
@@ -12,25 +12,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: 코드 가져오기
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Python 설치
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: 패키지 설치
-        run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt
 
-      - name: 뉴스레터 HTML 생성
-        run: python safety_news_web.py
+      - run: python safety_news_web.py
 
-      - name: 변경된 HTML 자동 커밋
-        run: |
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add safety_news.html
-          git diff --cached --quiet || git commit -m "뉴스레터 자동 업데이트 $(date '+%Y-%m-%d')"
+          git diff --cached --quiet || git commit -m "auto update $(date '+%Y-%m-%d')"
           git push
-          
