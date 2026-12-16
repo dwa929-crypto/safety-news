@@ -12,7 +12,21 @@ RSS_FEEDS = [
     {"name": "입법·행정예고", "url": "https://www.moel.go.kr/rss/lawinfo.do",  "icon": "⚖️", "color": "#e8f5ec", "tag_class": "pcb"},
 ]
 
-MAX_ITEMS = 10
+MAX_ITEMS = 10      # 섹션별 최대 표시 건수
+FETCH_ITEMS = 30    # 필터링 전에 피드에서 읽어올 건수
+
+# 안전보건과 관련된 제목만 남기기 위한 키워드 (하나라도 포함되면 통과)
+SAFETY_KEYWORDS = [
+    "안전", "보건", "재해", "산재", "중대", "사고", "위험", "유해", "화학", "폭염", "한파",
+    "온열", "질식", "추락", "끼임", "화재", "폭발", "누출", "감전", "전기", "밀폐", "보호구",
+    "작업환경", "건강", "근골격", "직업병", "PSM", "공정안전", "산업안전", "도급", "협력",
+    "위험성평가", "물질", "MSDS", "감독", "점검", "예방", "길잡이", "가이드", "매뉴얼",
+]
+# 안전보건과 무관한 행정 공고 제외 키워드
+EXCLUDE_KEYWORDS = [
+    "공개 모집", "공개모집", "채용", "합격자", "입찰", "공시송달", "임원", "우선협상",
+    "구직", "고용보험", "장려금", "직제", "인센티브",
+]
 
 
 def format_date(entry):
@@ -22,17 +36,31 @@ def format_date(entry):
     return ""
 
 
+def is_relevant(title):
+    """안전보건 관련 제목인지 판단 (제외 키워드가 우선)"""
+    if any(k in title for k in EXCLUDE_KEYWORDS):
+        return False
+    return any(k in title for k in SAFETY_KEYWORDS)
+
+
 def collect_all():
     result = []
+    seen = set()  # 같은 제목이 여러 번 나오는 것 방지
     for feed_info in RSS_FEEDS:
         feed = feedparser.parse(feed_info["url"])
         items = []
-        for entry in feed.entries[:MAX_ITEMS]:
+        for entry in feed.entries[:FETCH_ITEMS]:
+            title = entry.get("title", "제목 없음").strip()
+            if not is_relevant(title) or title in seen:
+                continue
+            seen.add(title)
             items.append({
-                "title": entry.get("title", "제목 없음").strip(),
+                "title": title,
                 "link":  entry.get("link", "#").strip(),
                 "date":  format_date(entry),
             })
+            if len(items) >= MAX_ITEMS:
+                break
         result.append({**feed_info, "items": items})
     return result
 
@@ -192,7 +220,7 @@ def build_html(sections):
     <span class="ai-tag">📌 수집 출처</span>
     <p>
       <b>고용노동부 공식 RSS</b>에서 자동 수집한 최신 안전보건 관련 소식입니다.
-      <b>공지사항 · 정책자료 · 입법·행정예고</b> 3개 채널에서 각 최신 {MAX_ITEMS}건씩 가져왔습니다.
+      <b>공지사항 · 정책자료 · 입법·행정예고</b> 3개 채널에서 <b>안전보건 관련 소식만</b> 골라 최대 {MAX_ITEMS}건씩 담았습니다.
     </p>
   </div>
 
