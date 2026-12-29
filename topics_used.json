@@ -278,5 +278,145 @@
   "category": "사고 교훈",
   "headline": "같은 업종 공장에서 불이 났다",
   "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "A01",
+  "category": "법령·제도",
+  "headline": "안전관리자, 200명부터 전담",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "A02",
+  "category": "법령·제도",
+  "headline": "안전 규칙집, 50명부터",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "A03",
+  "category": "법령·제도",
+  "headline": "불나는 층마다 비상구",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "A04",
+  "category": "법령·제도",
+  "headline": "로봇 옆에서 일할 때",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "A05",
+  "category": "법령·제도",
+  "headline": "감독관이 보는 7가지",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "B01",
+  "category": "통계",
+  "headline": "공장 사망, 6년간 1,013명",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "B02",
+  "category": "통계",
+  "headline": "3~4명 중 1명은 정비 중",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "B03",
+  "category": "통계",
+  "headline": "한랭질환, 일주일 새 절반",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "B04",
+  "category": "통계",
+  "headline": "작은 현장 사망이 늘었다",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "C01",
+  "category": "계절",
+  "headline": "손 씻기 30초, 노로 막기",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "C02",
+  "category": "계절",
+  "headline": "구토물, 맨손 금지",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "C03",
+  "category": "계절",
+  "headline": "눈 덮인 지붕, 채광창 조심",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "C04",
+  "category": "계절",
+  "headline": "새해 첫 작업, 위험 하나 찾기",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D01",
+  "category": "사고 교훈",
+  "headline": "전자재료 공장이 터졌다",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D02",
+  "category": "사고 교훈",
+  "headline": "이상한 냄새, 먼저 나가세요",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D03",
+  "category": "사고 교훈",
+  "headline": "황산 탱크가 터졌다",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D04",
+  "category": "공정안전",
+  "headline": "멈추고, 잠그고, 붙이고",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D05",
+  "category": "공정안전",
+  "headline": "약품 선반, 무게부터 보세요",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D06",
+  "category": "공정안전",
+  "headline": "약품 통에 이름표 있나요",
+  "sent": false
+ },
+ {
+  "week": "2026-12-30",
+  "id": "D07",
+  "category": "공정안전",
+  "headline": "용제 옆엔 방폭 기구만",
+  "sent": false
  }
 ]
